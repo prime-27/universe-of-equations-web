@@ -163,8 +163,10 @@
 
       case "lens": {
         if(key==="Weak deflection"){
-          const cy=188, b=x*1.26, y=cy-b;
+          const b=x*1.26;
           const slope=tan(value);
+          const y=min(188-b,221-slope*310);
+          const cy=y+b;
           const ray=s=>y+.5*slope*(s+hypot(s,b));
           for(let i=1;i<=9;i++)ellipse(300,cy,i*14,i*5,"#26384b");
           halo(300,cy,43,gold);
@@ -173,7 +175,7 @@
           line(30,y,606,y,muted,1.5,true);
           line(300,cy,300,y,blue,1.7,true);
           line(294,y,306,y,blue,2);
-          text("b",282,(y+cy)/2,blue,17);
+          text("b",b<38?253:282,cy-max(23,b/2),blue,17);
           curve(t=>[30+576*t,ray(576*t-270)],mint,3.2);
           for(const s of [-185,-75,110,245])arrow(287+s,ray(s-13),300+s,ray(s),mint,2.6);
           const end=ray(306);
@@ -181,7 +183,7 @@
           text("Incoming light",106,y-19,mint);
           text("Straight path",527,y-17,muted);
           text("α̂ = "+num(value)+" rad",508,end+20,gold,16);
-          text("Lens mass M",300,246,gold);
+          text("Lens mass M",300,cy+59,gold);
           caption="Smaller impact parameter b → stronger bending  ·  schematic";
         }else if(key==="Einstein angle"){
           const r=43*value;
