@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Equation Lab · Universe of Equations</title>
+<link rel="stylesheet" href="lab.css">
+<script src="lab.js" defer></script>
+<script src="space.js" defer></script>
+</head>
+<body>
+<header><a href="./">← Equation atlas</a><nav><a href="#solver">Solver</a><a href="#studio">3D studio</a></nav></header>
+<main>
+<section id="solver">
+<small>UNIVERSE OF EQUATIONS</small>
+<h1>Equation solver</h1>
+<form id="work">
+<label>Operation<select id="operation"><option>Solve</option><option>Graph</option><option>Differentiate</option><option>Integrate</option><option>Units</option></select></label>
+<label><span id="prompt">Equation</span><input id="entry" required maxlength="180" value="x^2 - 5*x + 6 = 0" spellcheck="false"></label>
+<label><span id="target">Variable</span><input id="unknown" required maxlength="45" value="x"></label>
+<button>Calculate</button>
+</form>
+<p id="hint">Use single letters for unknowns, * for multiplication and ^ for powers. Angles use radians.</p>
+<div id="examples"></div>
+<div class="output"><article><small>WORKING</small><div aria-live="polite" id="steps"></div></article>
+<canvas id="plot" width="900" height="570" aria-label="Graph of the expression"></canvas></div>
+</section>
+<section id="studio" hidden>
+<small>UNIVERSE OF EQUATIONS</small>
+<h1>3D studio</h1>
+<div class="studio">
+<div class="scene"><canvas id="world" width="960" height="720" aria-label="Rotatable three dimensional simulation"></canvas>
+<div class="caption">Drag to rotate · Scroll to zoom</div></div>
+<article>
+<label>Experiment<select id="model"></select></label>
+<h2 id="law"></h2><p id="explain"></p>
+<div id="sliders"></div>
+<div class="actions"><button id="motion">Pause</button><button id="reset">Reset</button></div>
+<a id="read">Study the equation →</a>
+</article>
+</div>
+</section>
+</main>
+</body></html>
