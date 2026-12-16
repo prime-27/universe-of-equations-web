@@ -1700,18 +1700,26 @@
 
   }
   const buttons=toggle.querySelectorAll("button");
+  let inSpace=false;
   function sync(entry){
-    toggle.hidden=!entry.scene;
-    const active=diagram && !!entry.scene;
+    const supported=atlas3D.show(entry,inSpace);
+    if(!supported)inSpace=false;
+    toggle.hidden=!entry.scene&&!supported;
+    buttons[0].textContent=entry.scene?"Diagram":"Model";
+    buttons[1].hidden=!entry.scene;
+    buttons[2].hidden=!supported;
+    buttons[2].setAttribute("aria-pressed",String(inSpace));
+    const active=!inSpace && (diagram || !entry.scene);
     document.querySelector(".stage").classList.toggle("timed-diagram",!!entry.timed && active);
     buttons[0].setAttribute("aria-pressed",String(active));
-    buttons[1].setAttribute("aria-pressed",String(!active));
+    buttons[1].setAttribute("aria-pressed",String(!active && !inSpace));
     return active;
   }
   toggle.onclick=event=>{
     const button=event.target.closest("button");
     if(!button)return;
-    diagram=button===buttons[0];
+    inSpace=button===buttons[2];
+    if(!inSpace)diagram=button===buttons[0];
     sync(ids.get(selected));
     resize();
   };
