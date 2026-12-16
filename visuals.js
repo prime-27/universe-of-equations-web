@@ -59,6 +59,9 @@
     entry.defaults={probe:initial};
     entry.params=[["probe",axis,"",low,high,step]];
     entry.chart=true;
+    entry.output=output;
+    entry.inspect=input=>curves.map(fn=>fn(input));
+    entry.fraction=input=>(f(input)-bottom)/(top-bottom);
     entry.sub=entry.type==="Reference"?note:entry.sub;
     if(entry.type==="Reference")entry.description=entry.name+" · "+conditions;
     else entry.description+=" "+conditions;
