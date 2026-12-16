@@ -139,36 +139,6 @@ for (const [group, sections] of Object.entries(referenceGroups)) {
         assumption:context, source:"Further reading · " + source, href,
         defaults:{}, params:[], prereq:[], next:ids.filter(id=>id!==ids[i]),
         vars:[[sym || name,name]],
-        draw(c,w,h){
-          grid(c,w,h);
-          c.save();
-          c.textAlign="center";
-          const siblings=pairs.filter(pair=>pair[0]!==name);
-          const center=h*.53;
-          siblings.forEach(([title,rule],index)=>{
-            const x=w*(index%2 ? .74 : .26);
-            const y=center+(index<2 ? -.18 : .18)*h;
-            c.strokeStyle="#436080";
-            c.beginPath();
-            c.moveTo(w/2,center);
-            c.lineTo(x,y);
-            c.stroke();
-            c.fillStyle="#111d2c";
-            c.fillRect(x-w*.225,y-26,w*.45,52);
-            c.fillStyle="#aec2da";
-            c.font="13px sans-serif";
-            c.fillText(title,x,y-6,w*.42);
-            c.fillStyle="#75e1d3";
-            c.font="16px Cambria Math, serif";
-            c.fillText(rule,x,y+15,w*.42);
-          });
-          c.fillStyle="#0b0e15";
-          c.fillRect(w*.2,center-16,w*.6,32);
-          c.fillStyle="#f1c477";
-          c.font="15px sans-serif";
-          c.fillText(name,w/2,center+5,w*.58);
-          c.restore();
-        },
         metrics:()=>[["FIELD",group,""],["FORMAT","Reference",""],["RELATED",ids.length-1,""]]
       });
     });
